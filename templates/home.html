@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="text-center py-5">
+    <h1 class="display-4 fw-bold">🎓 Placement Portal</h1>
+    <p class="lead text-muted">
+        Connecting students with top companies for campus recruitment
+    </p>
+    <hr class="my-4">
+    <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg me-3">
+        🔐 Login
+    </a>
+    <a href="{{ url_for('auth.register') }}" class="btn btn-outline-primary btn-lg">
+        📝 Register
+    </a>
+</div>
+
+<div class="row mt-3 text-center">
+    <div class="col-md-4">
+        <div class="card shadow p-4 h-100">
+            <h2>🛠️</h2>
+            <h5 class="fw-bold mt-2">Admin</h5>
+            <p class="text-muted">
+                Manage companies, students, drives and
+                monitor all placement activities.
+            </p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow p-4 h-100">
+            <h2>🏢</h2>
+            <h5 class="fw-bold mt-2">Company</h5>
+            <p class="text-muted">
+                Post placement drives, view applications
+                and shortlist the best candidates.
+            </p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow p-4 h-100">
+            <h2>👨‍🎓</h2>
+            <h5 class="fw-bold mt-2">Student</h5>
+            <p class="text-muted">
+                Browse approved drives, apply easily
+                and track your application status.
+            </p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

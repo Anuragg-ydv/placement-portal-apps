@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-body p-4">
+                <h4 class="mb-4">✏️ Edit Profile</h4>
+
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Full Name</label>
+                        <input type="text" name="name" class="form-control"
+                               value="{{ current_user.name }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Phone</label>
+                        <input type="text" name="phone" class="form-control"
+                               value="{{ current_user.phone or '' }}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Department</label>
+                        <input type="text" name="department" class="form-control"
+                               value="{{ current_user.department or '' }}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">CGPA</label>
+                        <input type="number" name="cgpa" class="form-control"
+                               step="0.01" min="0" max="10"
+                               value="{{ current_user.cgpa }}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Upload Resume (PDF/DOC)</label>
+                        <input type="file" name="resume" class="form-control"
+                               accept=".pdf,.doc,.docx">
+                        {% if current_user.resume %}
+                            <small class="text-muted">
+                                Current:
+                                <a href="{{ url_for('static', filename='uploads/' + current_user.resume) }}"
+                                   target="_blank">View Resume</a>
+                            </small>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Save Profile
+                    </button>
+                    <a href="{{ url_for('student.dashboard') }}"
+                       class="btn btn-secondary w-100 mt-2">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

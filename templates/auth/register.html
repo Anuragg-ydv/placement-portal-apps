@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-body p-4">
+                <h4 class="text-center mb-4">📝 Register</h4>
+
+                <form method="POST">
+
+                    <!-- Role Selection -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Register as</label>
+                        <select name="role" class="form-select" id="roleSelect" required>
+                            <option value="">-- Select Role --</option>
+                            <option value="student">Student</option>
+                            <option value="company">Company</option>
+                        </select>
+                    </div>
+
+                    <!-- Common Fields -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Full Name / Company Name</label>
+                        <input type="text" name="name" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+
+                    <!-- Student-only fields -->
+                    <div id="studentFields">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Phone</label>
+                            <input type="text" name="phone" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Department</label>
+                            <input type="text" name="department" class="form-control"
+                                   placeholder="e.g. Computer Science">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">CGPA</label>
+                            <input type="number" name="cgpa" class="form-control"
+                                   step="0.01" min="0" max="10">
+                        </div>
+                    </div>
+
+                    <!-- Company-only fields -->
+                    <div id="companyFields" style="display:none;">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">HR Contact</label>
+                            <input type="text" name="hr_contact" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Website</label>
+                            <input type="url" name="website" class="form-control"
+                                   placeholder="https://yourcompany.com">
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Password</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Confirm Password</label>
+                        <input type="password" name="confirm_password" class="form-control" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100">Register</button>
+                </form>
+
+                <hr>
+                <p class="text-center mb-0">
+                    Already have an account?
+                    <a href="{{ url_for('auth.login') }}">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Show/hide fields based on role -->
+<script>
+    document.getElementById('roleSelect').addEventListener('change', function () {
+        const role = this.value;
+        document.getElementById('studentFields').style.display = 
+            role === 'student' ? 'block' : 'none';
+        document.getElementById('companyFields').style.display = 
+            role === 'company' ? 'block' : 'none';
+    });
+</script>
+
+{% endblock %}
