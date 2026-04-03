@@ -46,11 +46,7 @@ def create_app():
         _create_admin()
 
     return app
-    with app.app_context():
-        db.create_all()
-        _create_admin()
-
-    return app
+    
 
 
 def _create_admin():
