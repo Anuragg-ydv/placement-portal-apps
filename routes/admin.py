@@ -3,11 +3,11 @@ from flask_login import login_required, current_user
 
 admin_bp = Blueprint('admin', __name__)
 
-
+# @admin required decorator - sirf admin hi access kar sakta hai 
 def admin_required(f):
     from functools import wraps
-    @wraps(f)
-    def decorated(*args, **kwargs):
+    @wraps(f)   # wraps = orginal function ki properties (jaise name, docstring) ko preserve karta hai
+    def decorated(*args, **kwargs): # args or kwargs = jo bhi arguments original function ko chahiye hote hain, unko yahan se pass karna hai 
         if not current_user.is_authenticated or current_user.role != 'admin':
             flash('Admin access required.', 'danger')
             return redirect(url_for('auth.login'))
@@ -19,14 +19,14 @@ def admin_required(f):
 # DASHBOARD
 # ─────────────────────────────────────────
 @admin_bp.route('/dashboard')
-@login_required
-@admin_required
+@login_required  # pehle check — login hai?
+@admin_required  #  phir check — admin hai?                                                    
 def dashboard():
     from models import Student, Company, PlacementDrive, Application
     total_students  = Student.query.count()
     total_companies = Company.query.count()
-    total_drives    = PlacementDrive.query.count()
-    total_apps      = Application.query.count()
+    total_drives = PlacementDrive.query.count()
+    total_apps = Application.query.count()
 
     pending_companies = Company.query.filter_by(approval_status='pending').all()
     pending_drives    = PlacementDrive.query.filter_by(status='pending').all()
@@ -68,14 +68,14 @@ def reject_company(id):
     flash(f'{company.name} rejected.', 'warning')
     return redirect(url_for('admin.companies'))
 
-
+# blacklist karne ka matlab hai ki company ko access nahi milega, activate karne ka matlab hai ki access wapas mil jayega. is_active = False means blacklisted
 @admin_bp.route('/company/<int:id>/blacklist')
 @login_required
 @admin_required
 def blacklist_company(id):
     from models import Company, db
     company = Company.query.get_or_404(id)
-    company.is_active = not company.is_active
+    company.is_active = not company.is_active # toggle karo, agar pehle active tha toh blacklist ho jayega, agar pehle blacklisted tha toh active ho jayega 
     db.session.commit()
     status = 'blacklisted' if not company.is_active else 'activated'
     flash(f'{company.name} {status}.', 'warning')
@@ -117,7 +117,7 @@ def reject_drive(id):
 @admin_required
 def students():
     from models import Student
-    search = request.args.get('search', '')
+    search = request.args.get('search', '') # search query ko URL se get karo, agar nahi hai toh empty string lo 
     if search:
         all_students = Student.query.filter(
             Student.name.ilike(f'%{search}%') |

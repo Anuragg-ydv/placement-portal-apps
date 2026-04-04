@@ -26,7 +26,7 @@ def dashboard():
     from models import PlacementDrive, Application
     drives = PlacementDrive.query.filter_by(company_id=current_user.id).all()
     drive_data = []
-    for drive in drives:
+    for drive in drives: # loops es liye lagaya kuki har drive ke sath uske applicants ka count chahiye tha.
         count = Application.query.filter_by(drive_id=drive.id).count()
         drive_data.append({'drive': drive, 'applicant_count': count})
     return render_template('company/dashboard.html', drive_data=drive_data)
