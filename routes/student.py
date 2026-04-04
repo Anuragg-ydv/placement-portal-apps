@@ -29,13 +29,13 @@ def student_required(f):
 @student_required
 def dashboard():
     from models import PlacementDrive, Application
-    approved_drives = PlacementDrive.query.filter_by(status='approved').all()
-    my_applications = Application.query.filter_by(student_id=current_user.id).all()
-    applied_drive_ids = [a.drive_id for a in my_applications]
+    approved_drives = PlacementDrive.query.filter_by(status='approved').all() # sirf approved drives hi dikhao dashboard pr
+    my_applications = Application.query.filter_by(student_id=current_user.id).all() # current student ke applications ko filter karo, taki unko pata chale ki unhone kaha kaha apply kiya hai 
+    applied_drive_ids = [a.drive_id for a in my_applications] # only applied drive ids
     return render_template('student/dashboard.html',
-        drives          = approved_drives,
+        drives  = approved_drives,
         my_applications = my_applications,
-        applied_ids     = applied_drive_ids,
+        applied_ids = applied_drive_ids,
     )
 
 
@@ -58,7 +58,7 @@ def apply(drive_id):
     existing = Application.query.filter_by(
         student_id=current_user.id,
         drive_id=drive_id
-    ).first()
+    ).first() 
 
     if existing:
         flash('You have already applied for this drive.', 'warning')
@@ -98,10 +98,10 @@ def profile():
     from models import Student, db
 
     if request.method == 'POST':
-        current_user.name       = request.form.get('name')
-        current_user.phone      = request.form.get('phone')
+        current_user.name = request.form.get('name')
+        current_user.phone = request.form.get('phone')
         current_user.department = request.form.get('department')
-        current_user.cgpa       = float(request.form.get('cgpa') or 0)
+        current_user.cgpa = float(request.form.get('cgpa') or 0)
 
         # Resume upload
         if 'resume' in request.files:
