@@ -108,8 +108,8 @@ def profile():
             file = request.files['resume']
             if file and file.filename != '' and allowed_file(file.filename):
                 filename = secure_filename(f"resume_{current_user.id}_{file.filename}")
-                upload_folder = os.path.join('static', 'uploads')
-                os.makedirs(upload_folder, exist_ok=True)
+                upload_folder = os.path.join('static', 'uploads') # resume uploads ke liye ek folder banao static ke andar 
+                os.makedirs(upload_folder, exist_ok=True) # folder nahi hai toh bana do 
                 file.save(os.path.join(upload_folder, filename))
                 current_user.resume = filename
 
