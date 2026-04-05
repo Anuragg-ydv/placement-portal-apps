@@ -19,7 +19,7 @@ def load_user(user_id):
 
 def create_app():
     app = Flask(__name__)
-    app.config['SECRET_KEY'] = 'placementportal2024'
+    app.config['SECRET_KEY'] = 'placementportal2026'
     app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///placement.db'
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
